@@ -55,6 +55,26 @@ jobs:
               name = "陈宇影院 Pro" if prefix else "陈宇影院"
               s = s.replace(prefix + old, name)
           assert s.count("陈宇影院 Pro") == 3
+                    marker = '<section class="search-section">'
+          assert s.count(marker) == 1
+          panel = """<details style="margin:12px 16px;padding:12px;background:#202234;color:white;border-radius:14px">
+          <summary>18+ 专区 · 仅限成年人</summary>
+          <p>点关键词搜索本站，结果由片源提供</p>
+          <div id="cy18" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+          </details>
+          <script>
+          for (const word of ['限制级','情色','恐怖','惊悚','暴力','成人']) {
+            const btn = document.createElement('button');
+            btn.className = 'btn-search';
+            btn.textContent = word;
+            btn.onclick = function () {
+              document.getElementById('search-input').value = word;
+              doSearch();
+            };
+            document.getElementById('cy18').appendChild(btn);
+          }
+          </script>"""
+          s = s.replace(marker, panel + marker)
           p.write_text(s)
           PY
           node --check index.js
