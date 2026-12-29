@@ -42,7 +42,23 @@ jobs:
         run: |
           mkdir -p uzn
           cp source/CatPawOpen/nodejs/dist/index.{js,js.md5,config.js,config.js.md5} uzn/
-
+      - name: 定制陈宇影院
+        run: |
+          cd uzn
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.js")
+          s = p.read_text()
+          old = r"\u89C6\u9891\u793A\u4F8B"
+          assert s.count(old) == 4
+          for prefix in ("Web ", "Web", ""):
+              name = "陈宇影院 Pro" if prefix else "陈宇影院"
+              s = s.replace(prefix + old, name)
+          assert s.count("陈宇影院 Pro") == 3
+          p.write_text(s)
+          PY
+          node --check index.js
+          md5sum index.js | cut -c1-32 | tr -d '\n' > index.js.md5
       - name: 上传编译结果
         uses: actions/upload-artifact@v4
         with:
