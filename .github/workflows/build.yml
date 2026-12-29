@@ -54,9 +54,9 @@ jobs:
           for prefix in ("Web ", "Web", ""):
               name = "陈宇影院 Pro" if prefix else "陈宇影院"
               s = s.replace(prefix + old, name)
-          assert s.count("陈宇影院 Pro") == 3
-                    marker = '<section class="search-section">'
-          assert s.count(marker) == 1
+assert s.count("陈宇影院 Pro") == 3
+marker = '<section class="search-section">'
+assert s.count(marker) == 1
           panel = """<details style="margin:12px 16px;padding:12px;background:#202234;color:white;border-radius:14px">
           <summary>18+ 专区 · 仅限成年人</summary>
           <p>点关键词搜索本站，结果由片源提供</p>
