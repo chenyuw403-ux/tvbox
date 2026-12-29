@@ -1,0 +1,50 @@
+name: UZN Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 获取我的仓库
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 获取UZN开发模板
+        uses: actions/checkout@v4
+        with:
+          repository: YYDS678/catpaw-uzn
+          ref: 08410794871f336e6c76bbb68b4d595636e83f90
+          path: source
+          persist-credentials: false
+
+      - name: 安装Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 编译订阅
+        working-directory: source/CatPawOpen/nodejs
+        run: |
+          npm ci
+          npm run pack
+
+      - name: 提取文件
+        run: |
+          mkdir -p uzn
+          cp source/CatPawOpen/nodejs/dist/index.{js,js.md5,config.js,config.js.md5} uzn/
+
+      - name: 上传编译结果
+        uses: actions/upload-artifact@v4
+        with:
+          name: UZN
+          path: uzn/
