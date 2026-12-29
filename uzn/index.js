@@ -1137,7 +1137,23 @@ ${V}`),M.destroy(N)}function G(N,M){N.headers["accept-version"]!==void 0&&(N.hea
     </nav>
 
     <!-- \u641C\u7D22\u680F -->
-    <section class="search-section">
+    <details style="margin:12px 16px;padding:12px;background:#202234;color:white;border-radius:14px">
+<summary>18+ 专区 · 仅限成年人</summary>
+<p>点关键词搜索本站，结果由片源提供</p>
+<div id="cy18" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</details>
+<script>
+for (const word of ['限制级','情色','恐怖','惊悚','暴力','成人']) {
+  const btn = document.createElement('button');
+  btn.className = 'btn-search';
+  btn.textContent = word;
+  btn.onclick = function () {
+    document.getElementById('search-input').value = word;
+    doSearch();
+  };
+  document.getElementById('cy18').appendChild(btn);
+}
+</script><section class="search-section">
         <div class="search-bar-wrap">
             <span style="color:var(--text-muted); margin-right:8px; font-size:15px;">\u{1F50D}</span>
             <input type="text" id="search-input" class="search-input" placeholder="\u641C\u7D22\u7535\u5F71\u3001\u5267\u96C6\u3001\u52A8\u6F2B\u3001\u7EFC\u827A..." autocomplete="off">
